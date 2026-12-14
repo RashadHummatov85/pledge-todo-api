@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Security notes (`docs/security-notes.md`): risks of the service and the measures against them.
+- Service level objectives with reasons (`docs/slo.md`).
+- Dependency scan record and policy (`docs/dependency-scan.md`).
+- Full README: install, configure, run, test, container, and how to get and use an API key.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
