@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Screenshots of the web client in the README (`docs/screenshots/`).
+
 ## [1.0.2] - 2026-12-14
 
 ### Fixed
