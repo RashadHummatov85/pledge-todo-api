@@ -1,0 +1,82 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Tests with coverage
+        run: pytest --cov --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+      - name: Coverage summary
+        if: always()
+        run: |
+          echo "## Test coverage" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          coverage report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-xml
+          path: coverage.xml
+
+  dependency-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit==2.10.1
+      - name: Scan runtime and dev dependencies
+        run: |
+          pip-audit -r requirements.txt --desc
+          pip-audit -r requirements-dev.txt --desc
+
+  docker:
+    needs: [lint, test, dependency-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        if: hashFiles('Dockerfile') != ''
+        run: docker build -t pledge:ci .
+      - name: Smoke test the container
+        if: hashFiles('Dockerfile') != ''
+        run: |
+          docker run -d --name pledge -p 8000:8000 \
+            -e PLEDGE_KEY_PEPPER="$(openssl rand -hex 32)" pledge:ci
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:8000/v1/health && exit 0
+            sleep 1
+          done
+          docker logs pledge
+          exit 1
