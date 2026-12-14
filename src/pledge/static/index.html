@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>pledge</title>
+  <meta name="description" content="A to-do list built around keeping your word to yourself.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<main class="stage">
+
+  <section class="pitch" aria-hidden="true">
+    <div class="mark">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <h1 id="pitch-title">keep your word<br>to yourself</h1>
+    <p id="pitch-sub" class="pitch-sub">a to-do list that remembers the days you showed up.</p>
+  </section>
+
+  <section class="device" aria-live="polite">
+    <div class="statusbar">
+      <span id="clock">--:--</span>
+      <span class="sync"><i id="sync-dot"></i><span id="sync-label">offline</span></span>
+    </div>
+
+    <!-- 1. welcome -->
+    <div class="view" id="view-welcome">
+      <div class="spacer"></div>
+      <h2 class="ask">Who's making the pledge?</h2>
+      <form id="form-register" autocomplete="off" novalidate>
+        <input class="field" id="reg-name" maxlength="40" placeholder="your name" required>
+        <p class="hint error" id="reg-error"></p>
+        <button class="confirm" type="submit"><span class="seal"></span>begin</button>
+      </form>
+      <button class="linkish" id="show-login" type="button">I already have a key</button>
+      <form id="form-login" hidden autocomplete="off" novalidate>
+        <input class="field mono" id="login-key" placeholder="plg_…" required>
+        <p class="hint error" id="login-error"></p>
+        <button class="confirm" type="submit"><span class="seal"></span>unlock</button>
+      </form>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- 2. key reveal -->
+    <div class="view" id="view-key" hidden>
+      <div class="spacer"></div>
+      <p class="eyebrow">your key</p>
+      <h2 class="ask">This opens your pledges.<br>We show it only once.</h2>
+      <button class="keybox mono" id="key-reveal" type="button" title="copy"></button>
+      <p class="hint" id="key-hint">tap to copy · keep it somewhere safe</p>
+      <button class="confirm" id="key-done" type="button"><span class="seal"></span>I saved it</button>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- 3. home -->
+    <div class="view" id="view-home" hidden>
+      <header class="topbar">
+        <button class="icon" id="open-menu" type="button" aria-label="menu">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 9h9M7.5 12h9M7.5 15h9"/></svg>
+        </button>
+        <button class="icon" id="open-new" type="button" aria-label="new pledge">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>
+        </button>
+      </header>
+
+      <h2 class="title">all days</h2>
+      <div class="grid" id="grid" role="img" aria-label="days you kept a pledge"></div>
+      <p class="ledger" id="ledger"></p>
+
+      <nav class="chips filters" id="filters">
+        <button class="chip on" data-filter="open" type="button">open</button>
+        <button class="chip" data-filter="done" type="button">kept</button>
+        <button class="chip" data-filter="dropped" type="button">let go</button>
+      </nav>
+
+      <ul class="tasks" id="tasks"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </div>
+
+    <!-- 4. new pledge -->
+    <div class="view" id="view-new" hidden>
+      <header class="topbar end">
+        <button class="icon" id="close-new" type="button" aria-label="close">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>
+        </button>
+      </header>
+      <form id="form-new" autocomplete="off" novalidate>
+        <label class="ask small" for="new-title">What do you commit to do?</label>
+        <input class="field" id="new-title" maxlength="120" placeholder="cold shower" required>
+
+        <p class="ask small">By when?</p>
+        <div class="chips" id="due-chips">
+          <button class="chip" data-due="today" type="button">today</button>
+          <button class="chip" data-due="tomorrow" type="button">tomorrow</button>
+          <button class="chip" data-due="sunday" type="button">this week</button>
+          <button class="chip on" data-due="" type="button">someday</button>
+          <label class="chip datechip" id="date-chip">
+            <span id="date-chip-label">pick a day</span>
+            <input type="date" id="new-date">
+          </label>
+        </div>
+
+        <label class="ask small" for="new-notes">Why it matters <span class="muted">(optional)</span></label>
+        <textarea class="field" id="new-notes" maxlength="1000" rows="2" placeholder="because future me will thank me"></textarea>
+
+        <p class="hint error" id="new-error"></p>
+        <div class="center">
+          <button class="confirm" type="submit"><span class="seal"></span>confirm</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 5. pledged -->
+    <div class="view" id="view-pledged" hidden>
+      <header class="topbar center">
+        <button class="icon" id="close-pledged" type="button" aria-label="close">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>
+        </button>
+      </header>
+      <div class="vow">
+        <p>I commit to</p>
+        <span class="pill" id="vow-title"></span>
+        <p id="vow-when"></p>
+      </div>
+    </div>
+
+    <!-- 6. menu -->
+    <div class="view" id="view-menu" hidden>
+      <header class="topbar end">
+        <button class="icon" id="close-menu" type="button" aria-label="close">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>
+        </button>
+      </header>
+      <p class="eyebrow">signed in as</p>
+      <h2 class="title" id="menu-name"></h2>
+      <p class="eyebrow">api key</p>
+      <button class="keybox mono" id="menu-key" type="button" title="copy"></button>
+      <p class="hint" id="menu-hint">tap to copy · send it as X-API-Key</p>
+      <div class="menu-links">
+        <a class="chip" href="/docs" target="_blank" rel="noopener">API docs</a>
+        <a class="chip" href="/v1/health" target="_blank" rel="noopener">health</a>
+        <button class="chip danger" id="sign-out" type="button">sign out</button>
+      </div>
+    </div>
+
+    <div class="homebar"></div>
+  </section>
+</main>
+
+<template id="task-row">
+  <li class="task">
+    <button class="tick" type="button"></button>
+    <div class="task-body">
+      <span class="task-title"></span>
+      <span class="task-meta"></span>
+    </div>
+    <div class="task-actions">
+      <button class="mini" data-act="drop" type="button">let go</button>
+      <button class="mini" data-act="reopen" type="button">reopen</button>
+      <button class="mini ghost" data-act="delete" type="button" aria-label="delete">×</button>
+    </div>
+  </li>
+</template>
+</body>
+</html>
