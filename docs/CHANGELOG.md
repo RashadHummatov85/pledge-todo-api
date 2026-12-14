@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-14
+
+### Fixed
+- Web client: the phone frame changed width between screens (288–392 px) because its
+  width depended on its content. The frame now has a fixed 390 px column on wide screens.
+
 ## [1.0.1] - 2026-12-14
 
 ### Fixed

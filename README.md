@@ -11,7 +11,7 @@ A small web client at `/` shows the days you kept your pledges as a green grid.
 | **Members** | Rashad Hummatov |
 | **Course** | Modern Software Engineering, Azerbaijan Technical University |
 | **Programme / study group** | Engineering Mathematics and Artificial Intelligence / M666I4 |
-| **Version** | 1.0.1 |
+| **Version** | 1.0.2 |
 | **Stack** | Python 3.12, FastAPI, SQLite, pytest, ruff, pip-audit, Docker, GitHub Actions |
 
 ## Endpoints
