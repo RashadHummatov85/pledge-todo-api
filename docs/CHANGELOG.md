@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Added
+- `Dockerfile`: slim Python image, runs as a non-root user, reads all settings from environment
+  variables, stores the database on a `/data` volume, has a `HEALTHCHECK`.
+- `.dockerignore` and `docker-compose.yml` (`docker compose up --build`).
+- CI job that builds the image, starts the container and calls `/v1/health`.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
