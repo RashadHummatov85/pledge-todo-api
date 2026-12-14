@@ -18,7 +18,7 @@ info:
     Every error uses the same `ErrorResponse` body.
 
     '
-  version: 0.1.0
+  version: 0.2.0
 servers:
 - url: http://localhost:8000
   description: Local
