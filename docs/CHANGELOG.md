@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
+- `POST /v1/users`: registration that returns a personal API key once (stored only as an HMAC hash).
+- `X-API-Key` authentication. Users can see and change only their own tasks (others get `404`).
+- Tasks under `/v1/tasks`: create, list, get, update, delete.
+- Task states `todo`, `doing`, `done`, `dropped` with enforced transitions (`409 invalid_transition`);
+  `completed_at` is set on `done` and cleared on reopen.
+- Due dates with an `overdue` flag; list filters `state`, `due_before`, `due_after`, `overdue`;
+  pagination with `limit` and `offset`.
+- One error body (`ErrorResponse`) for every error, with meaningful status codes.
+- `GET /v1/health` with a database check (`503` when the database is unreachable).
+- Rate limiting per API key and per IP for registration (`429` + `Retry-After`).
+- Request timeout (`504`), catch-all error handling, structured JSON logs, `X-Request-ID`.
+- Security headers and a strict Content-Security-Policy for the web client.
+- Web client at `/`: "all days" grid, new pledge form, key screen.
+- OpenAPI spec in `docs/openapi.yaml`, checked against the running service by a test.
+
+### Initial setup (on `main`, before pull requests were required)
 - Project layout, configuration from environment variables, CI pipeline (lint, tests with
   coverage, dependency scan, Docker build), pull request template and workflow notes.
