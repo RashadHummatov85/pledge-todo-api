@@ -1,0 +1,15 @@
+# Run with: docker compose up --build
+# Needs a .env file next to this one (copy .env.example and set a real pepper).
+services:
+  pledge:
+    build: .
+    image: pledge:1.0.0
+    env_file: .env
+    ports:
+      - "${PLEDGE_PORT:-8000}:${PLEDGE_PORT:-8000}"
+    volumes:
+      - pledge-data:/data
+    restart: unless-stopped
+
+volumes:
+  pledge-data:
