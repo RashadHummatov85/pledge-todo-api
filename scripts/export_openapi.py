@@ -24,7 +24,9 @@ def main() -> None:
         spec = create_app(settings).openapi()
     out = ROOT / "docs" / "openapi.yaml"
     out.write_text(
-        yaml.safe_dump(spec, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8"
+        yaml.safe_dump(spec, sort_keys=False, allow_unicode=True, width=100),
+        encoding="utf-8",
+        newline="\n",  # same bytes on Windows and Linux
     )
     print(f"wrote {out}")
 

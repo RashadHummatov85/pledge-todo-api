@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
+### Fixed
+- Mixed line endings: some files were committed with CRLF. Added `.gitattributes` so all
+  text files are stored with LF, and `scripts/export_openapi.py` now always writes LF, so the
+  spec is byte-identical on Windows and Linux.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
