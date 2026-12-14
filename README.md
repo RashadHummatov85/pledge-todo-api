@@ -14,6 +14,18 @@ A small web client at `/` shows the days you kept your pledges as a green grid.
 | **Version** | 1.0.2 |
 | **Stack** | Python 3.12, FastAPI, SQLite, pytest, ruff, pip-audit, Docker, GitHub Actions |
 
+## Screenshots
+
+The web client at `/` uses only the public API with the user's key.
+
+![Home: the "all days" grid of kept pledges and the open tasks](docs/screenshots/home.png)
+
+| New pledge | Confirmation | Phone |
+|---|---|---|
+| <img src="docs/screenshots/new-pledge.png" alt="New pledge form with title, due date chips and notes" width="100%"> | <img src="docs/screenshots/pledged.png" alt="Confirmation: I commit to no phone before 9 tomorrow" width="100%"> | <img src="docs/screenshots/mobile.png" alt="Home screen on a phone" width="220"> |
+
+Demo data made with `scripts/seed_demo.py`. The API itself is documented at `/docs` (Swagger UI).
+
 ## Endpoints
 
 All endpoints use the `/v1` prefix. The full contract is in [`docs/openapi.yaml`](docs/openapi.yaml)
